@@ -42,8 +42,12 @@
   --card: 21.25rem;
 }
 
+/* `scrollbar-gutter: stable` always reserves the scrollbar's width, so the
+   centered column doesn't jump sideways between pages that scroll and pages
+   that fit in the viewport (e.g. the home page). */
 html {
   min-width: 360px;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   background-color: var(--color-ink);
   color: var(--color-text);

@@ -17,24 +17,26 @@ const navItems = {
   },
 }
 
-const scrollingText = "Next meeting · Friday, December 4, 2026 · 3-5pm · CDS 701"
+const scrollingText = ""; // "Next meeting · Friday, December 4, 2026 · 3-5pm · CDS 701"
 
 export function Navbar() {
   return (
     <header className="mb-16">
-      <div className="full-bleed border-b border-line bg-surface hover:cursor-default">
-        <Marquee speed={28} gradient={false} className="py-2">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span
-              key={i}
-              className="flex items-center text-[11px] uppercase tracking-[0.18em] text-muted"
-            >
-              <span>{scrollingText}</span>
-              <span className="mx-4 text-crimson">◆</span>
-            </span>
-          ))}
-        </Marquee>
-      </div>
+      {scrollingText && (
+        <div className="full-bleed border-b border-line bg-surface hover:cursor-default">
+          <Marquee speed={28} gradient={false} className="py-2">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span
+                key={i}
+                className="flex items-center text-[11px] uppercase tracking-[0.18em] text-muted"
+              >
+                <span>{scrollingText}</span>
+                <span className="mx-4 text-crimson">◆</span>
+              </span>
+            ))}
+          </Marquee>
+        </div>
+      )}
 
       <div className="pt-7 lg:sticky lg:top-0 lg:z-20 lg:bg-ink">
         <nav
